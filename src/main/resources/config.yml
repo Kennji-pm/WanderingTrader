@@ -1,0 +1,116 @@
+config-version: 5
+
+npc:
+  default-name: "<gradient:#F59E0B:#FDE047>Wandering Trader</gradient>"
+  default-rarity: "COMMON"
+  default-trade-mode: "CUSTOM_GUI"
+  default-behavior: "WANDER_ANCHORED"
+  default-ai-enabled: true
+  default-wander-radius: 14
+  silent: false
+  remove-when-far-away: false
+  protect-from-damage: false
+
+spawn:
+  max-per-world: 12
+  require-safe-location: true
+  manual-search-radius: 4
+  random-search-attempts: 24
+  random-radius: 40
+  random-min-radius: 16
+  avoid-player-radius: 8
+  avoid-other-trader-radius: 12
+  use-loaded-chunks-only: true
+  allowed-blocks:
+    - GRASS_BLOCK
+    - DIRT
+    - COARSE_DIRT
+    - PODZOL
+    - SAND
+    - RED_SAND
+    - GRAVEL
+    - STONE
+    - DEEPSLATE
+    - TERRACOTTA
+    - SNOW_BLOCK
+    - MOSS_BLOCK
+  forbidden-blocks:
+    - MAGMA_BLOCK
+    - CACTUS
+    - CAMPFIRE
+    - SOUL_CAMPFIRE
+    - FIRE
+    - SOUL_FIRE
+    - POWDER_SNOW
+  biome-weights:
+    PLAINS: 2.0
+    FOREST: 1.5
+    SAVANNA: 1.8
+    DESERT: 1.2
+    TAIGA: 1.3
+    MEADOW: 1.8
+    CHERRY_GROVE: 1.7
+    BEACH: 0.4
+    JUNGLE: 0.9
+    SWAMP: 0.5
+    BADLANDS: 1.1
+    SNOWY_PLAINS: 0.8
+    OCEAN: 0.0
+    DEEP_OCEAN: 0.0
+    RIVER: 0.2
+    FROZEN_OCEAN: 0.0
+
+random-spawn:
+  enabled: true
+  scheduler-period-seconds: 5
+  default-interval-seconds: 1200
+  default-chance: 0.35
+  require-online-player: true
+
+lifetime:
+  enabled: true
+  manual-spawns-use-lifetime: false
+  sweep-period-seconds: 5
+  default-min-minutes: 30
+  default-max-minutes: 90
+  warning-minutes: 5
+  warning-radius: 48
+
+trade:
+  default-max-uses-per-offer: 64
+  default-global-max-trades: 0
+  default-player-max-trades: 0
+  default-villager-experience: 5
+  default-player-experience-reward: true
+  default-price-multiplier: 0.10
+  reject-empty-template: true
+  drop-if-inventory-full: false
+
+economy:
+  default-currency: "coins"
+  prefer-excellent-economy: true
+  demand-decay-per-minute: 0.05
+
+visuals:
+  hologram-enabled: true
+  hologram-view-distance: 32
+  nspe-enabled: true
+  aura-period-ticks: 40
+  sounds-enabled: true
+
+ai:
+  brain-tick-interval-ticks: 10
+  look-at-player-radius: 8
+
+radar:
+  enabled: true
+  particle-trail-interval-ticks: 20
+  enable-scoreboard-hud: false
+
+cross-server:
+  broadcast-rare-spawns: true
+  distributed-wave-lock: false
+
+performance:
+  max-command-suggestions: 40
+  history-page-size: 10

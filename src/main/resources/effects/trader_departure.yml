@@ -1,0 +1,27 @@
+effect-id: "trader_departure"
+display-name: "Trader Departure Vortex"
+
+constants:
+  radius: 1.3
+
+emitters:
+  vortex:
+    particle_type: "PORTAL"
+    origin: "SELF_FOOT"
+    loop_type: "INDEX"
+    loop_start: 0
+    loop_end: 20
+    timeline:
+      start_tick: 0
+      end_tick: 16
+      interval: 2
+    equations:
+      angle: "i * (2 * PI / 20) + t * 0.35"
+      x: "radius * cos(angle)"
+      y: "(t / 16.0) * 2.0"
+      z: "radius * sin(angle)"
+    sounds:
+      - sound: "ENTITY_ENDERMAN_TELEPORT"
+        volume: 0.8
+        pitch: 1.15
+        tick: "START"

@@ -1,0 +1,28 @@
+effect-id: "trader_trade_burst"
+display-name: "Trader Transaction Burst"
+
+constants:
+  radius: 0.9
+
+emitters:
+  sparkle:
+    particle_type: "HAPPY_VILLAGER"
+    origin: "SELF_EYE"
+    loop_type: "INDEX"
+    loop_start: 0
+    loop_end: 14
+    timeline:
+      start_tick: 0
+      end_tick: 6
+      interval: 2
+    equations:
+      theta: "random * 2 * PI"
+      r: "0.3 + random * radius"
+      x: "r * cos(theta)"
+      y: "-0.3 + random * 0.9"
+      z: "r * sin(theta)"
+    sounds:
+      - sound: "ENTITY_EXPERIENCE_ORB_PICKUP"
+        volume: 0.85
+        pitch: 1.4
+        tick: "START"

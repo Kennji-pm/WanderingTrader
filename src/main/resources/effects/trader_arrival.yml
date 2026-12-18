@@ -1,0 +1,25 @@
+effect-id: "trader_arrival"
+display-name: "Trader Arrival Burst"
+
+constants:
+  radius: 1.4
+
+emitters:
+  spiral_ring:
+    particle_type: "END_ROD"
+    origin: "SELF_FOOT"
+    loop_type: "TIMELINE"
+    timeline:
+      start_tick: 0
+      end_tick: 30
+      interval: 1
+    equations:
+      angle: "t * 0.45"
+      x: "radius * (1.0 - t / 30.0) * cos(angle)"
+      y: "0.15 + (t / 30.0) * 2.2"
+      z: "radius * (1.0 - t / 30.0) * sin(angle)"
+    sounds:
+      - sound: "BLOCK_AMETHYST_BLOCK_CHIME"
+        volume: 0.9
+        pitch: 1.3
+        tick: "START"

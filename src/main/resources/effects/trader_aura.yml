@@ -1,0 +1,25 @@
+effect-id: "trader_aura"
+display-name: "Trader Ambient Aura"
+
+constants:
+  radius: 0.85
+
+emitters:
+  halo:
+    particle_type: "DUST"
+    particle_data:
+      color: "#FBBF24"
+      size: "1.0"
+    origin: "SELF_FOOT"
+    loop_type: "INDEX"
+    loop_start: 0
+    loop_end: 16
+    timeline:
+      start_tick: 0
+      end_tick: 12
+      interval: 4
+    equations:
+      angle: "i * (2 * PI / 16) + t * 0.1"
+      x: "radius * cos(angle)"
+      y: "0.25 + 0.12 * sin(t * 0.25)"
+      z: "radius * sin(angle)"

@@ -1,0 +1,125 @@
+slug: "traveling_alchemist"
+display-name: "<gradient:#34D399:#38BDF8><bold>Traveling Alchemist</bold></gradient>"
+rarity: "RARE"
+trade-mode: "CUSTOM_GUI"
+behavior: "WANDER_ANCHORED"
+offer-pool:
+  mode: "RANDOM_WEIGHTED"
+  size: 3
+ai-enabled: true
+wander-radius: 14
+escort-llamas: true
+broadcast-on-spawn: true
+random-spawn:
+  enabled: true
+  interval-seconds: 1500
+  chance: 0.35
+lifetime-minutes: 45
+restock-interval-minutes: 15
+limits:
+  global-max-trades: 40
+  player-max-trades: 8
+experience-per-trade: 8
+dynamic-pricing: true
+auto-sync: false
+
+spawn-rules:
+  worlds: []
+  biome-weights:
+    PLAINS: 2.0
+    FOREST: 1.8
+    CHERRY_GROVE: 2.2
+    SWAMP: 1.6
+  time-window: "ANY"
+  weather: "ANY"
+  min-y: 50
+  max-y: 256
+  min-online-players: 1
+  max-per-template: 2
+
+visuals:
+  hologram-lines:
+    - "{rarity}"
+    - "{name}"
+    - "<gray>Departs:</gray> <aqua>{countdown}</aqua> <dark_gray>•</dark_gray> <white>{offers} offers</white>"
+  hologram-height-offset: 2.35
+  arrival-effect: "trader_arrival"
+  aura-effect: "trader_aura"
+  trade-effect: "trader_trade_burst"
+  departure-effect: "trader_departure"
+  spawn-sound: "ENTITY_WANDERING_TRADER_APPEARED"
+  trade-sound: "ENTITY_EXPERIENCE_ORB_PICKUP"
+  despawn-sound: "ENTITY_ENDERMAN_TELEPORT"
+  glowing: true
+
+offers:
+  elixir_speed:
+    ingredient-one:
+      material: EMERALD
+      amount: 4
+    result:
+      material: SUGAR
+      amount: 2
+      name: "<aqua><bold>Alchemical Catalyst</bold></aqua>"
+      lore:
+        - "<gray>Refined essence crafted by the Traveling Alchemist.</gray>"
+    cost-money: 250.0
+    currency-id: "coins"
+    cost-points: 0
+    weight: 15.0
+    max-uses: 12
+    player-max-uses: 3
+    cooldown-seconds: 60
+    experience-reward: true
+    price-multiplier: 0.15
+    min-price-factor: 0.75
+    max-price-factor: 2.5
+
+  golden_apple_bundle:
+    ingredient-one:
+      material: GOLD_INGOT
+      amount: 6
+    result:
+      material: GOLDEN_APPLE
+      amount: 2
+    cost-money: 0.0
+    cost-points: 0
+    weight: 20.0
+    max-uses: 16
+    player-max-uses: 4
+    cooldown-seconds: 0
+    experience-reward: true
+    price-multiplier: 0.05
+
+  blazing_catalyst:
+    ingredient-one:
+      material: AMETHYST_SHARD
+      amount: 8
+    result:
+      material: BLAZE_ROD
+      amount: 3
+    cost-money: 400.0
+    currency-id: "coins"
+    cost-points: 0
+    weight: 12.0
+    max-uses: 8
+    player-max-uses: 2
+    cooldown-seconds: 120
+    experience-reward: true
+    price-multiplier: 0.20
+
+  ender_relic:
+    ingredient-one:
+      material: DIAMOND
+      amount: 2
+    result:
+      material: ENDER_PEARL
+      amount: 6
+    cost-money: 150.0
+    cost-points: 0
+    weight: 10.0
+    max-uses: 10
+    player-max-uses: 2
+    cooldown-seconds: 90
+    experience-reward: true
+    price-multiplier: 0.10

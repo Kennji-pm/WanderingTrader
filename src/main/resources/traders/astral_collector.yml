@@ -1,0 +1,86 @@
+slug: "astral_collector"
+display-name: "<gradient:#A78BFA:#EC4899><bold>Astral Collector</bold></gradient>"
+rarity: "EPIC"
+trade-mode: "HYBRID"
+behavior: "STATIONARY_LOOK"
+offer-pool:
+  mode: "FIXED"
+  size: 0
+ai-enabled: true
+wander-radius: 6
+escort-llamas: false
+broadcast-on-spawn: true
+random-spawn:
+  enabled: false
+  interval-seconds: 3600
+  chance: 0.25
+lifetime-minutes: 30
+restock-interval-minutes: 0
+limits:
+  global-max-trades: 20
+  player-max-trades: 4
+experience-per-trade: 12
+dynamic-pricing: true
+auto-sync: false
+
+spawn-rules:
+  worlds: []
+  biome-weights:
+    PLAINS: 1.5
+    MEADOW: 2.0
+    SNOWY_PLAINS: 1.5
+  time-window: "NIGHT"
+  weather: "CLEAR"
+  min-y: 60
+  max-y: 256
+  min-online-players: 1
+  max-per-template: 1
+
+visuals:
+  hologram-lines:
+    - "{rarity}"
+    - "{name}"
+    - "<gray>Departs in:</gray> <light_purple>{countdown}</light_purple>"
+  hologram-height-offset: 2.45
+  arrival-effect: "trader_arrival"
+  aura-effect: "trader_aura"
+  trade-effect: "trader_trade_burst"
+  departure-effect: "trader_departure"
+  spawn-sound: "BLOCK_AMETHYST_BLOCK_CHIME"
+  trade-sound: "ENTITY_PLAYER_LEVELUP"
+  despawn-sound: "ENTITY_ENDERMAN_TELEPORT"
+  glowing: true
+
+offers:
+  star_totem:
+    ingredient-one:
+      material: EMERALD_BLOCK
+      amount: 4
+    ingredient-two:
+      material: AMETHYST_SHARD
+      amount: 16
+    result:
+      material: TOTEM_OF_UNDYING
+      amount: 1
+    cost-money: 0.0
+    cost-points: 0
+    weight: 10.0
+    max-uses: 3
+    player-max-uses: 1
+    cooldown-seconds: 0
+    experience-reward: true
+    price-multiplier: 0.0
+
+  nether_shard:
+    result:
+      material: NETHERITE_SCRAP
+      amount: 1
+    cost-money: 2500.0
+    currency-id: "coins"
+    cost-points: 10
+    weight: 10.0
+    max-uses: 6
+    player-max-uses: 2
+    cooldown-seconds: 300
+    experience-reward: true
+    price-multiplier: 0.25

@@ -1,0 +1,692 @@
+common:
+  unknown: "<gray>Unknown</gray>"
+  inherit: "<gray>Inherit Global</gray>"
+  unlimited: "<gray>Unlimited</gray>"
+  none: "<dark_gray>None</dark_gray>"
+  minutes: "<white>{value} min</white>"
+  filler:
+    material: BLACK_STAINED_GLASS_PANE
+    name: " "
+  border:
+    material: GRAY_STAINED_GLASS_PANE
+    name: " "
+
+shop:
+  title: "<gradient:#F59E0B:#FDE047><bold>✦</bold></gradient> {name} <dark_gray>•</dark_gray> <gray>{page}/{pages}</gray>"
+  size: 54
+  content-slots: [10,11,12,13,14,15,16,19,20,21,22,23,24,25,28,29,30,31,32,33,34]
+  info:
+    slot: 4
+    material: NETHER_STAR
+    name: "<gradient:#F59E0B:#FDE047><bold>{plain_name}</bold></gradient>"
+    lore:
+      - "<gray>Rarity:</gray> {rarity}"
+      - "<gray>Departs in:</gray> <aqua>{countdown}</aqua>"
+      - "<gray>Total Trader Uses:</gray> <white>{global_usage}</white>"
+      - "<gray>Your Uses:</gray> <white>{player_usage}</white>"
+  balance:
+    slot: 1
+    material: GOLD_INGOT
+    name: "<gold><bold>Your Balance</bold></gold>"
+    lore:
+      - "<gray>Currency:</gray> <yellow>{money}</yellow>"
+      - "<gray>Points:</gray> <aqua>{points}</aqua>"
+  vanilla-switch:
+    slot: 7
+    material: EMERALD
+    name: "<green><bold>Switch to Vanilla View</bold></green>"
+    lore:
+      - "<gray>Open the classic Vanilla merchant window</gray>"
+      - "<gray>for item-only trade offers.</gray>"
+      - ""
+      - "<yellow>Click to open →</yellow>"
+  offer-card:
+    cost-header: "<gray>Cost per trade:</gray>"
+    cost-item-line: "<dark_gray>  •</dark_gray> <white>{amount}x</white> {item}"
+    cost-money-line: "<dark_gray>  •</dark_gray> <gold>{amount} {currency}</gold>"
+    cost-points-line: "<dark_gray>  •</dark_gray> <aqua>{points} Points</aqua>"
+    stock-line: "<gray>Current Stock:</gray> <white>{used}</white><dark_gray>/</dark_gray><white>{max}</white>"
+    player-limit-line: "<gray>Personal Limit:</gray> <white>{used}</white><dark_gray>/</dark_gray><white>{max}</white>"
+    cooldown-line: "<gray>Offer Cooldown:</gray> <yellow>{cooldown}</yellow>"
+    demand-line: "<gray>Price Trend:</gray> {trend}"
+    status-ready: "<#72E6A6>✓ Ready to Trade</#72E6A6>"
+    status-out-of-stock: "<#FB7185>✕ Out of stock for this cycle</#FB7185>"
+    status-limit-reached: "<#FB7185>✕ Personal trade limit reached</#FB7185>"
+    status-cooldown: "<yellow>⏳ On cooldown: {remaining}</yellow>"
+    status-no-permission: "<#FB7185>✕ Missing required permission</#FB7185>"
+    status-cant-afford: "<yellow>! Insufficient items or balance</yellow>"
+    hint-buy: "<aqua>Left: Buy / Select Quantity</aqua> <dark_gray>•</dark_gray> <gray>Right: Refresh</gray>"
+  filter:
+    slot: 48
+    material: HOPPER
+    name: "<aqua><bold>Filter: {filter}</bold></aqua>"
+    lore:
+      - "<gray>Click to cycle filter mode:</gray>"
+      - "<dark_gray>•</dark_gray> <white>All / Affordable / In Stock</white>"
+  refresh:
+    slot: 49
+    material: RECOVERY_COMPASS
+    name: "<yellow><bold>Sync Stock</bold></yellow>"
+    lore: ["<gray>Refresh latest prices and stock counts.</gray>"]
+  close:
+    slot: 50
+    material: BARRIER
+    name: "<red><bold>✕ Close</bold></red>"
+  previous:
+    slot: 45
+    material: ARROW
+    name: "<yellow>← Previous Page</yellow>"
+  next:
+    slot: 53
+    material: ARROW
+    name: "<yellow>Next Page →</yellow>"
+
+confirm:
+  title: "<gradient:#F59E0B:#FDE047><bold>Confirm Trade</bold></gradient>"
+  size: 27
+  qty-minus-16:
+    slot: 10
+    material: RED_STAINED_GLASS_PANE
+    name: "<red><bold>-16</bold></red>"
+  qty-minus-1:
+    slot: 11
+    material: ORANGE_STAINED_GLASS_PANE
+    name: "<gold><bold>-1</bold></gold>"
+  execute:
+    slot: 13
+    material: LIME_CONCRETE
+    name: "<#72E6A6><bold>✓ CONFIRM TRADE ×{qty}</bold></#72E6A6>"
+    lore:
+      - "<gray>Total Cost:</gray>"
+      - "{cost_summary}"
+      - ""
+      - "<yellow>Click to complete trade →</yellow>"
+  qty-plus-1:
+    slot: 15
+    material: LIME_STAINED_GLASS_PANE
+    name: "<green><bold>+1</bold></green>"
+  qty-plus-16:
+    slot: 16
+    material: GREEN_STAINED_GLASS_PANE
+    name: "<#72E6A6><bold>+16</bold></#72E6A6>"
+  cancel:
+    slot: 22
+    material: BARRIER
+    name: "<gray>← Back to Shop</gray>"
+
+directory:
+  title: "<gradient:#F59E0B:#FDE047><bold>✦ Active Traders</bold></gradient> <dark_gray>•</dark_gray> <gray>{page}/{pages}</gray>"
+  size: 54
+  refresh-ticks: 20
+  content-slots: [10,11,12,13,14,15,16,19,20,21,22,23,24,25,28,29,30,31,32,33,34]
+  entry:
+    material: WANDERING_TRADER_SPAWN_EGG
+    name: "{name}"
+    lore:
+      - "<gray>Rarity:</gray> {rarity}"
+      - "<gray>World:</gray> <white>{world}</white> <dark_gray>•</dark_gray> <aqua>{distance}</aqua>"
+      - "<gray>Coordinates:</gray> <white>{x}, {y}, {z}</white>"
+      - "<gray>Time Remaining:</gray> <aqua>{countdown}</aqua>"
+      - "<gray>Offers:</gray> <white>{offers}</white>"
+      - ""
+      - "<yellow>Click to enable Radar tracking →</yellow>"
+  info:
+    slot: 4
+    material: COMPASS
+    name: "<gradient:#38BDF8:#A78BFA><bold>Trader Network</bold></gradient>"
+    lore:
+      - "<gray>Active:</gray> <white>{total}</white> <gray>traders</gray>"
+      - "<gray>Current Radar:</gray> <aqua>{radar_target}</aqua>"
+  radar-clear:
+    slot: 48
+    material: REDSTONE_TORCH
+    name: "<yellow>Disable Active Radar</yellow>"
+  refresh:
+    slot: 49
+    material: RECOVERY_COMPASS
+    name: "<aqua>Refresh List</aqua>"
+  close:
+    slot: 50
+    material: BARRIER
+    name: "<red>✕ Close</red>"
+  previous:
+    slot: 45
+    material: ARROW
+    name: "<yellow>← Previous Page</yellow>"
+  next:
+    slot: 53
+    material: ARROW
+    name: "<yellow>Next Page →</yellow>"
+
+admin-hub:
+  title: "<gradient:#FB7185:#F59E0B><bold>WANDERING TRADER</bold></gradient> <dark_gray>•</dark_gray> <gray>Admin Studio</gray>"
+  size: 45
+  templates:
+    slot: 11
+    material: WANDERING_TRADER_SPAWN_EGG
+    name: "<gradient:#F59E0B:#FDE047><bold>Trader Templates</bold></gradient>"
+    lore:
+      - "<gray>Templates:</gray> <white>{templates}</white>"
+      - "<gray>Create, edit offers, AI, and visuals.</gray>"
+      - ""
+      - "<yellow>Click to open →</yellow>"
+  instances:
+    slot: 13
+    material: ENDER_PEARL
+    name: "<gradient:#38BDF8:#22D3EE><bold>Live Entities</bold></gradient>"
+    lore:
+      - "<gray>Active:</gray> <white>{instances}</white>"
+      - "<gray>Teleport, restock, or despawn.</gray>"
+      - ""
+      - "<yellow>Click to open →</yellow>"
+  schedules:
+    slot: 15
+    material: CLOCK
+    name: "<gradient:#A78BFA:#EC4899><bold>Schedules & Spawn Waves</bold></gradient>"
+    lore:
+      - "<gray>Enabled:</gray> <white>{schedules_active}</white><dark_gray>/</dark_gray><white>{schedules_total}</white>"
+      - "<gray>Manage intervals and trigger waves.</gray>"
+      - ""
+      - "<yellow>Click to open →</yellow>"
+  presets:
+    slot: 29
+    material: CHEST
+    name: "<green><bold>YAML Presets (traders/)</bold></green>"
+    lore:
+      - "<gray>Files in traders/:</gray> <white>{presets}</white>"
+      - "<gray>Quickly import trader presets into DB.</gray>"
+      - ""
+      - "<yellow>Click to open →</yellow>"
+  reload:
+    slot: 31
+    material: COMMAND_BLOCK
+    name: "<aqua><bold>Safe Reload Runtime</bold></aqua>"
+    lore:
+      - "<gray>Reload config, messages, gui, schedules, and effects.</gray>"
+      - "<yellow>Click to reload →</yellow>"
+  health:
+    slot: 33
+    material: COMPARATOR
+    name: "<gold><bold>System Status</bold></gold>"
+    lore:
+      - "<gray>Templates:</gray> <aqua>{templates}</aqua>"
+      - "<gray>Live:</gray> <aqua>{instances}</aqua>"
+      - "<gray>Economy:</gray> <aqua>{economy}</aqua>"
+      - "<gray>Active Effects:</gray> <white>{nspe}</white>"
+  close:
+    slot: 40
+    material: BARRIER
+    name: "<red><bold>✕ Close</bold></red>"
+
+list:
+  title: "<gradient:#F59E0B:#FDE047><bold>Trader Templates</bold></gradient> <dark_gray>•</dark_gray> <gray>{page}/{pages}</gray>"
+  size: 54
+  content-slots: [10,11,12,13,14,15,16,19,20,21,22,23,24,25,28,29,30,31,32,33,34]
+  template-item:
+    material: WANDERING_TRADER_SPAWN_EGG
+    name: "{name}"
+    lore:
+      - "<gray>Slug / ID:</gray> <white>{slug}</white> <dark_gray>•</dark_gray> <gray>{id}</gray>"
+      - "<gray>Rarity:</gray> {rarity} <dark_gray>│</dark_gray> <aqua>{mode}</aqua>"
+      - "<gray>Offers:</gray> <white>{offers}</white> <dark_gray>│</dark_gray> <gray>Live:</gray> <white>{instances}</white>"
+      - "<gray>Auto-Spawn:</gray> {random}"
+      - ""
+      - "<yellow>Click to edit →</yellow>"
+  previous:
+    slot: 45
+    material: ARROW
+    name: "<yellow>← Previous Page</yellow>"
+  back:
+    slot: 46
+    material: OAK_DOOR
+    name: "<gray>← Admin Studio</gray>"
+  filter:
+    slot: 48
+    material: HOPPER
+    name: "<aqua>Filter: {filter}</aqua>"
+  create:
+    slot: 49
+    material: EMERALD
+    name: "<#72E6A6><bold>+ Create New Template</bold></#72E6A6>"
+    lore: ["<gray>Enter a slug for the new template.</gray>"]
+  create-input-title: "Enter new template slug"
+  close:
+    slot: 50
+    material: BARRIER
+    name: "<red>✕ Close</red>"
+  next:
+    slot: 53
+    material: ARROW
+    name: "<yellow>Next Page →</yellow>"
+
+editor:
+  title: "<gradient:#F59E0B:#FDE047><bold>Editor</bold></gradient> <dark_gray>•</dark_gray> <white>{name}</white>"
+  size: 54
+  info:
+    slot: 4
+    material: NETHER_STAR
+    name: "<gold><bold>{slug}</bold></gold>"
+    lore:
+      - "<gray>UUID:</gray> <white>{id}</white>"
+      - "<gray>Revision:</gray> <aqua>v{revision}</aqua>"
+      - "<gray>Live Entities:</gray> <white>{instances}</white>"
+  rename:
+    slot: 10
+    material: NAME_TAG
+    name: "<aqua><bold>Rename Display Name</bold></aqua>"
+    lore:
+      - "<gray>Current:</gray> {name}"
+      - "<yellow>Click to enter new name</yellow>"
+    input-title: "New trader display name"
+  rarity:
+    slot: 11
+    material: AMETHYST_SHARD
+    name: "<light_purple><bold>Rarity</bold></light_purple>"
+    lore:
+      - "<gray>Current:</gray> {rarity}"
+      - "<yellow>Click to cycle rarity tier</yellow>"
+  hologram:
+    slot: 12
+    material: OAK_SIGN
+    name: "<yellow><bold>Hologram TextDisplay</bold></yellow>"
+    lore:
+      - "<gray>Lines:</gray> <white>{lines}</white>"
+      - "<yellow>Click to edit hologram lines</yellow>"
+  glow:
+    slot: 13
+    material: GLOWSTONE_DUST
+    name: "<gold><bold>Glow Effect</bold></gold>"
+    lore:
+      - "<gray>Status:</gray> {state}"
+      - "<yellow>Click to toggle</yellow>"
+  trade-mode:
+    slot: 14
+    material: CHEST
+    name: "<green><bold>Trade Mode</bold></green>"
+    lore:
+      - "<gray>Current:</gray> <aqua>{mode}</aqua>"
+      - "<gray>CUSTOM_GUI / VANILLA_MERCHANT / HYBRID</gray>"
+      - "<yellow>Click to cycle</yellow>"
+  offers:
+    slot: 15
+    material: EMERALD
+    name: "<#72E6A6><bold>Manage Offers</bold></#72E6A6>"
+    lore:
+      - "<gray>Total Offers:</gray> <white>{count}</white>"
+      - "<yellow>Click to open offer editor →</yellow>"
+  offer-pool:
+    slot: 16
+    material: ENDER_CHEST
+    name: "<aqua><bold>Offer Pool Strategy</bold></aqua>"
+    lore:
+      - "<gray>Mode:</gray> <white>{pool_mode}</white>"
+      - "<gray>Offers per spawn:</gray> <white>{pool_size}</white>"
+      - "<yellow>Left: toggle FIXED/RANDOM_WEIGHTED</yellow>"
+      - "<yellow>Right/Shift+Right: +1/-1 pool size</yellow>"
+  ai:
+    slot: 19
+    material: BRAIN_CORAL
+    name: "<aqua><bold>Artificial Intelligence (AI)</bold></aqua>"
+    lore: ["<gray>Status:</gray> {state}"]
+  behavior:
+    slot: 20
+    material: LEAD
+    name: "<yellow><bold>AI Behavior Profile</bold></yellow>"
+    lore:
+      - "<gray>Current:</gray> <white>{behavior}</white>"
+      - "<gray>Waypoints:</gray> <white>{waypoints}</white>"
+      - "<yellow>Click to cycle WANDER/PATROL/STATIONARY/FREE</yellow>"
+  radius:
+    slot: 21
+    step: 2
+    material: COMPASS
+    name: "<yellow><bold>Wander Radius</bold></yellow>"
+    lore:
+      - "<gray>Current:</gray> <white>{radius} blocks</white>"
+      - "<yellow>Left: +{step} • Right: -{step}</yellow>"
+  escort:
+    slot: 22
+    material: LLAMA_SPAWN_EGG
+    name: "<gold><bold>Escort Llamas</bold></gold>"
+    lore: ["<gray>Status:</gray> {state}"]
+  random:
+    slot: 23
+    chance-step: 0.10
+    interval-step-seconds: 300
+    interval-min-seconds: 5
+    interval-max-seconds: 86400
+    material: CLOCK
+    name: "<light_purple><bold>Random Spawning</bold></light_purple>"
+    lore:
+      - "<gray>Status:</gray> {state}"
+      - "<gray>Interval:</gray> <white>{interval}s</white> <dark_gray>•</dark_gray> <gray>Chance:</gray> <white>{chance}%</white>"
+      - "<yellow>Left: toggle • Right: +{chance_step}% chance</yellow>"
+      - "<yellow>Shift+Left/Right: -/+{interval_step}s • Q: default</yellow>"
+  lifetime:
+    slot: 24
+    step-minutes: 5
+    material: SUNFLOWER
+    name: "<yellow><bold>Lifetime Duration</bold></yellow>"
+    lore:
+      - "<gray>Current:</gray> {value}"
+      - "<yellow>Left/Right: +/-{step} min • Shift+Left: inherit</yellow>"
+  restock:
+    slot: 25
+    step-minutes: 5
+    material: HOPPER_MINECART
+    name: "<aqua><bold>Restock Interval</bold></aqua>"
+    lore:
+      - "<gray>Current:</gray> {value}"
+      - "<yellow>Left/Right: +/-{step} min • Shift+Left: disable</yellow>"
+  limits:
+    slot: 28
+    global-step: 10
+    player-step: 5
+    material: WRITABLE_BOOK
+    name: "<yellow><bold>Trade Limits</bold></yellow>"
+    lore:
+      - "<gray>Global:</gray> <white>{global}</white>"
+      - "<gray>Per Player:</gray> <white>{player}</white>"
+      - "<yellow>Left/Right: +/-{global_step} global</yellow>"
+      - "<yellow>Shift+Left/Right: +/-{player_step} per player</yellow>"
+  experience:
+    slot: 29
+    step: 1
+    material: EXPERIENCE_BOTTLE
+    name: "<green><bold>Trader Experience</bold></green>"
+    lore: ["<gray>Current:</gray> <white>{value}</white>"]
+  dynamic-pricing:
+    slot: 30
+    material: GOLD_NUGGET
+    name: "<gold><bold>Dynamic Demand Pricing</bold></gold>"
+    lore: ["<gray>Status:</gray> {state}"]
+  broadcast:
+    slot: 31
+    material: BELL
+    name: "<gold><bold>Broadcast on Spawn</bold></gold>"
+    lore: ["<gray>Status:</gray> {state}"]
+  instances:
+    slot: 32
+    material: ENDER_PEARL
+    name: "<aqua><bold>Active Entities</bold></aqua>"
+    lore: ["<gray>Live:</gray> <white>{count}</white>"]
+  spawn:
+    slot: 33
+    material: WANDERING_TRADER_SPAWN_EGG
+    name: "<#72E6A6><bold>Spawn Here</bold></#72E6A6>"
+  test-fx:
+    slot: 34
+    material: FIREWORK_ROCKET
+    name: "<light_purple><bold>Test Particle Effects + Sound</bold></light_purple>"
+  back:
+    slot: 45
+    material: ARROW
+    name: "<yellow>← Template List</yellow>"
+  export-yaml:
+    slot: 48
+    material: PAPER
+    name: "<aqua><bold>Export to YAML</bold></aqua>"
+    lore: ["<gray>Save to traders/{slug}.yml</gray>"]
+  delete:
+    slot: 49
+    material: TNT
+    name: "<red><bold>Delete Template (Click Twice)</bold></red>"
+    confirm-name: "<dark_red><bold>! CLICK AGAIN TO DELETE FOREVER !</bold></dark_red>"
+    lore: ["<gray>Confirm twice to delete template and all entities.</gray>"]
+  close:
+    slot: 53
+    material: BARRIER
+    name: "<red>✕ Close</red>"
+
+offers:
+  title: "<gradient:#F59E0B:#FDE047><bold>Offers</bold></gradient> <dark_gray>•</dark_gray> <white>{name}</white> <dark_gray>({page}/{pages})</dark_gray>"
+  size: 54
+  content-slots: [10,11,12,13,14,15,16,19,20,21,22,23,24,25,28,29,30,31,32,33,34,37,38,39,40,41,42,43]
+  entry-lore:
+    - "<gray>Money:</gray> <gold>{money}</gold> <dark_gray>•</dark_gray> <gray>Points:</gray> <aqua>{points}</aqua>"
+    - "<gray>Max Uses:</gray> <white>{max_uses}</white> <dark_gray>•</dark_gray> <gray>Per Player:</gray> <white>{player_uses}</white>"
+    - "<gray>Weight:</gray> <white>{weight}</white> <dark_gray>•</dark_gray> <gray>Cooldown:</gray> <white>{cooldown}s</white>"
+    - ""
+    - "<yellow>Left: Open offer details →</yellow>"
+    - "<red>Q: Delete this offer</red>"
+  add:
+    slot: 49
+    material: EMERALD
+    name: "<#72E6A6><bold>+ Add New Offer</bold></#72E6A6>"
+    lore: ["<gray>Hold an item in hand or leave empty to create a sample offer.</gray>"]
+  previous:
+    slot: 45
+    material: ARROW
+    name: "<yellow>← Previous Page</yellow>"
+  back:
+    slot: 46
+    material: OAK_DOOR
+    name: "<gray>← Back to Template</gray>"
+  next:
+    slot: 52
+    material: ARROW
+    name: "<yellow>Next Page →</yellow>"
+  close:
+    slot: 53
+    material: BARRIER
+    name: "<red>✕ Close</red>"
+
+offer-detail:
+  title: "<gradient:#F59E0B:#FDE047><bold>Offer Details</bold></gradient>"
+  size: 45
+  placeholder-one:
+    material: GRAY_STAINED_GLASS_PANE
+    name: "<gray>Ingredient 1 (Place item here)</gray>"
+  placeholder-two:
+    material: GRAY_STAINED_GLASS_PANE
+    name: "<gray>Ingredient 2 (Optional)</gray>"
+  placeholder-result:
+    material: BARRIER
+    name: "<red>Result Item (Required)</red>"
+  slot-one: 10
+  slot-two: 11
+  slot-result: 13
+  core-item:
+    slot: 15
+    material: AMETHYST_CLUSTER
+    name: "<light_purple><bold>Custom Item ID</bold></light_purple>"
+    lore:
+      - "<gray>Current:</gray> <white>{value}</white>"
+      - "<yellow>Click to enter ID</yellow>"
+    input-title: "Custom Item ID (empty=none)"
+  commands:
+    slot: 16
+    material: COMMAND_BLOCK
+    name: "<aqua><bold>Purchase Commands</bold></aqua>"
+    lore:
+      - "<gray>Commands:</gray> <white>{count}</white>"
+      - "<yellow>Left: add command • Shift+Right: clear all</yellow>"
+    input-title: "Enter console command"
+  money:
+    slot: 19
+    material: GOLD_INGOT
+    name: "<gold><bold>Currency Price</bold></gold>"
+    lore:
+      - "<gray>Amount:</gray> <gold>{money}</gold> <dark_gray>(</dark_gray><white>{currency}</white><dark_gray>)</dark_gray>"
+      - "<yellow>Left: set amount • Right: change currency</yellow>"
+    input-title: "Enter money amount"
+    currency-title: "Enter currency ID"
+  points:
+    slot: 20
+    material: DIAMOND
+    name: "<aqua><bold>Points Price</bold></aqua>"
+    lore:
+      - "<gray>Points:</gray> <aqua>{points}</aqua>"
+      - "<yellow>Click to enter value</yellow>"
+    input-title: "Enter points amount"
+  max-uses:
+    slot: 21
+    material: PAPER
+    name: "<yellow><bold>Stock / Cycle Limit</bold></yellow>"
+    lore:
+      - "<gray>Current:</gray> <white>{value}</white>"
+      - "<yellow>Left/Right: +10/-10 • Shift+Left: enter number</yellow>"
+    input-title: "Enter max uses"
+  player-max-uses:
+    slot: 22
+    material: PLAYER_HEAD
+    name: "<yellow><bold>Personal Limit / Offer</bold></yellow>"
+    lore:
+      - "<gray>Current:</gray> <white>{value}</white>"
+      - "<yellow>Left/Right: +1/-1 (0 = unlimited)</yellow>"
+  cooldown:
+    slot: 23
+    material: CLOCK
+    name: "<aqua><bold>Personal Cooldown (seconds)</bold></aqua>"
+    lore:
+      - "<gray>Current:</gray> <white>{value}s</white>"
+      - "<yellow>Left/Right: +30s/-30s</yellow>"
+  weight:
+    slot: 24
+    material: FEATHER
+    name: "<green><bold>Random Pool Weight</bold></green>"
+    lore:
+      - "<gray>Current:</gray> <white>{value}</white>"
+      - "<yellow>Left/Right: +5/-5</yellow>"
+  price-multiplier:
+    slot: 25
+    material: EMERALD
+    name: "<gold><bold>Price Multiplier</bold></gold>"
+    lore:
+      - "<gray>Current:</gray> <white>{value}</white>"
+      - "<yellow>Left/Right: +0.05/-0.05</yellow>"
+  experience-reward:
+    slot: 28
+    material: EXPERIENCE_BOTTLE
+    name: "<green><bold>Player Experience Reward</bold></green>"
+    lore: ["<gray>Status:</gray> {state}"]
+  permission:
+    slot: 29
+    material: TRIPWIRE_HOOK
+    name: "<yellow><bold>Required Permission</bold></yellow>"
+    lore:
+      - "<gray>Current:</gray> <white>{value}</white>"
+      - "<yellow>Click to set permission</yellow>"
+    input-title: "Permission (empty=none)"
+  back:
+    slot: 36
+    material: ARROW
+    name: "<yellow>← Back to Offers</yellow>"
+  save:
+    slot: 40
+    material: LIME_DYE
+    name: "<#72E6A6><bold>✓ Save Offer</bold></#72E6A6>"
+  delete:
+    slot: 44
+    material: TNT
+    name: "<red><bold>Delete Offer (Click Twice)</bold></red>"
+    confirm-name: "<dark_red><bold>! CLICK AGAIN TO DELETE OFFER !</bold></dark_red>"
+
+instances:
+  source-random: "Random"
+  source-manual: "Manual"
+  source-wave: "Wave"
+  source-schedule: "Schedule"
+  title: "<gradient:#38BDF8:#22D3EE><bold>Live Entities</bold></gradient> <dark_gray>•</dark_gray> <gray>{page}/{pages}</gray>"
+  size: 54
+  content-slots: [10,11,12,13,14,15,16,19,20,21,22,23,24,25,28,29,30,31,32,33,34]
+  instance-item:
+    material: ENDER_PEARL
+    name: "{name}"
+    lore:
+      - "<gray>Entity ID:</gray> <white>{entity}</white>"
+      - "<gray>World:</gray> <white>{world}</white> <dark_gray>•</dark_gray> <white>{x}, {y}, {z}</white>"
+      - "<gray>Source / Chunk:</gray> <white>{source}</white> <dark_gray>•</dark_gray> {chunk_status}"
+      - "<gray>Departs / Restock:</gray> <aqua>{countdown}</aqua> <dark_gray>•</dark_gray> <yellow>{restock}</yellow>"
+      - ""
+      - "<yellow>Left: Teleport to entity</yellow>"
+      - "<aqua>Shift+Left: Force restock</aqua>"
+      - "<red>Shift+Right: Despawn entity</red>"
+  restock-all:
+    slot: 49
+    material: HOPPER_MINECART
+    name: "<aqua><bold>Restock All</bold></aqua>"
+  previous:
+    slot: 45
+    material: ARROW
+    name: "<yellow>← Previous Page</yellow>"
+  back:
+    slot: 46
+    material: OAK_DOOR
+    name: "<gray>← Back</gray>"
+  close:
+    slot: 50
+    material: BARRIER
+    name: "<red>✕ Close</red>"
+  next:
+    slot: 53
+    material: ARROW
+    name: "<yellow>Next Page →</yellow>"
+
+schedules:
+  title: "<gradient:#A78BFA:#EC4899><bold>Schedules & Waves</bold></gradient> <dark_gray>•</dark_gray> <gray>{page}/{pages}</gray>"
+  size: 54
+  content-slots: [10,11,12,13,14,15,16,19,20,21,22,23,24,25,28,29,30,31,32,33,34]
+  entry:
+    material: CLOCK
+    name: "<light_purple><bold>{id}</bold></light_purple>"
+    lore:
+      - "<gray>Template:</gray> <white>{template}</white>"
+      - "<gray>Type / Expression:</gray> <aqua>{type}</aqua> <dark_gray>•</dark_gray> <white>{expression}</white>"
+      - "<gray>Status:</gray> {state}"
+      - ""
+      - "<yellow>Left: Toggle Enable/Disable</yellow>"
+      - "<#72E6A6>Right: Trigger Wave Now →</#72E6A6>"
+  previous:
+    slot: 45
+    material: ARROW
+    name: "<yellow>← Previous Page</yellow>"
+  back:
+    slot: 46
+    material: OAK_DOOR
+    name: "<gray>← Admin Studio</gray>"
+  refresh:
+    slot: 49
+    material: RECOVERY_COMPASS
+    name: "<aqua>Refresh</aqua>"
+  close:
+    slot: 50
+    material: BARRIER
+    name: "<red>✕ Close</red>"
+  next:
+    slot: 53
+    material: ARROW
+    name: "<yellow>Next Page →</yellow>"
+
+presets:
+  title: "<gradient:#34D399:#38BDF8><bold>YAML Presets</bold></gradient> <dark_gray>•</dark_gray> <gray>{page}/{pages}</gray>"
+  size: 54
+  content-slots: [10,11,12,13,14,15,16,19,20,21,22,23,24,25,28,29,30,31,32,33,34]
+  entry:
+    material: WRITABLE_BOOK
+    name: "<aqua><bold>{file}</bold></aqua>"
+    lore:
+      - "<gray>Slug:</gray> <white>{slug}</white>"
+      - "<gray>DB Status:</gray> {db_status}"
+      - ""
+      - "<yellow>Click to Import / Overwrite into DB →</yellow>"
+  previous:
+    slot: 45
+    material: ARROW
+    name: "<yellow>← Previous Page</yellow>"
+  back:
+    slot: 46
+    material: OAK_DOOR
+    name: "<gray>← Admin Studio</gray>"
+  refresh:
+    slot: 49
+    material: RECOVERY_COMPASS
+    name: "<aqua>Rescan Directory</aqua>"
+  close:
+    slot: 50
+    material: BARRIER
+    name: "<red>✕ Close</red>"
+  next:
+    slot: 53
+    material: ARROW
+    name: "<yellow>Next Page →</yellow>"

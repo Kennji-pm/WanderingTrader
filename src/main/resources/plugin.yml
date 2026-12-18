@@ -1,0 +1,21 @@
+name: WanderingTrader
+version: "${project.version}"
+main: org.kennji.wanderingtrader.WanderingTraderPlugin
+author: _kennji
+api-version: "1.21"
+description: Custom wandering traders with configurable offers, schedules, visual effects, and radar.
+softdepend:
+  - Vault
+  - PlaceholderAPI
+  - ExcellentEconomy
+  - PlayerPoints
+
+libraries:
+  - com.zaxxer:HikariCP:${hikari.version}
+  - org.xerial:sqlite-jdbc:${sqlite.version}
+
+commands:
+  wanderingtrader:
+    description: WanderingTrader main command
+    usage: /<command> <help|browse|radar|history|admin|create|edit|spawn|wave|restock|waypoint|import|export|tp|despawn|usage|resetusage|health|reload>
+    aliases: [wt, trader]

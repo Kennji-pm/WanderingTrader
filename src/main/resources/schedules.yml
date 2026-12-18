@@ -1,0 +1,18 @@
+schedules:
+  alchemist_cycle:
+    template: "traveling_alchemist"
+    type: "INTERVAL"
+    expression: "1800s"
+    world: ""
+    min-online-players: 1
+    max-active: 1
+    enabled: false
+
+  astral_evening_wave:
+    template: "astral_collector"
+    type: "WAVE"
+    expression: "3600s"
+    world: ""
+    min-online-players: 1
+    max-active: 1
+    enabled: false
