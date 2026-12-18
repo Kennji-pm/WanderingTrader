@@ -54,10 +54,9 @@ WanderingTrader is a standalone Paper 1.21+ plugin for custom wandering trader N
 
 1. Build `target/WanderingTrader-1.0.0.jar` from source (or download a release jar).
 2. Place the jar in the server's `plugins/` directory.
-3. Start the server and wait for Paper to resolve the runtime libraries (`com.zaxxer:HikariCP:6.2.1` and `org.xerial:sqlite-jdbc:3.47.1.0`).
-4. Edit `plugins/WanderingTrader/config.yml`, `messages.yml`, `gui.yml`, and `schedules.yml` as needed.
-5. Add or customize trader presets in `plugins/WanderingTrader/traders/` and effect definitions in `plugins/WanderingTrader/effects/`.
-6. Run `/wt reload` to reload configuration, messages, GUIs, schedules, and particle effects.
+3. Edit `plugins/WanderingTrader/config.yml`, `messages.yml`, `gui.yml`, and `schedules.yml` as needed.
+4. Add or customize trader presets in `plugins/WanderingTrader/traders/` and effect definitions in `plugins/WanderingTrader/effects/`.
+5. Run `/wt reload` to reload configuration, messages, GUIs, schedules, and particle effects.
 
 ## Commands
 
